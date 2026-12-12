@@ -1,0 +1,17 @@
+name: supabase-keepalive
+run-name: Supabase keepalive
+on:
+  schedule:
+    - cron: "20 8 */3 * *"
+  workflow_dispatch:
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 只读查询 docs 表，产生活动
+        run: |
+          curl -s -o /tmp/ka.out -w "HTTP %{http_code}\n" \
+            "https://lfnpitshouqoimlsfycw.supabase.co/rest/v1/docs?select=id&limit=1" \
+            -H "apikey: sb_publishable_lIR71kpQiMVlDO6b23v00A_CBbDIxD5" \
+            -H "Authorization: Bearer sb_publishable_lIR71kpQiMVlDO6b23v00A_CBbDIxD5"
+          cat /tmp/ka.out
